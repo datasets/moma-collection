@@ -2,9 +2,10 @@
     python3 scripts/build.py        (standard library only)
 
 artworks.csv keeps one row per object with plain column names: MoMA's parenthesised multi-artist
-fields, such as "(American) (French)", become "American; French", and `year` is the first
-four-digit year in MoMA's free-text date (our derivation). Image URLs, artist bios, the full
-dimensions text and the less-used measurement columns are dropped; line breaks inside a field become
+fields, such as "(American) (French)", become "American; French", `year` is the first four-digit
+year in MoMA's free-text date (our derivation) and Cataloged Y/N becomes true/false. Image URLs,
+artist bios and life dates (in artists.csv instead), OnView, the full dimensions text and the
+less-used measurement columns are dropped; line breaks inside a field become
 spaces; everything else is as published.
 artists.csv is MoMA's artist table (0 for an unknown end year becomes empty).
 acquisitions-by-year.csv counts works by acquisition year, and among works by a single artist with
@@ -74,10 +75,10 @@ def write(path, header, rows):
 works = sorted(read("Artworks.csv", WORKS), key=lambda x: int(x["ObjectID"]))
 write("artworks.csv",
       ["object_id", "accession_number", "title", "artist", "constituent_ids", "nationality", "gender", "date", "year", "medium",
-       "classification", "department", "date_acquired", "credit_line", "height_cm", "width_cm", "url"],
+       "classification", "department", "date_acquired", "credit_line", "height_cm", "width_cm", "cataloged", "url"],
       [[x["ObjectID"], x["AccessionNumber"], x["Title"], x["Artist"], x["ConstituentID"], multi(x["Nationality"]), multi(x["Gender"]),
         x["Date"], year(x["Date"]), x["Medium"], x["Classification"], x["Department"], x["DateAcquired"], x["CreditLine"],
-        num(x["Height (cm)"]), num(x["Width (cm)"]), x["URL"]] for x in works])
+        num(x["Height (cm)"]), num(x["Width (cm)"]), {"Y": "true", "N": "false"}.get(x["Cataloged"], ""), x["URL"]] for x in works])
 
 artists = sorted(read("Artists.csv", ARTISTS), key=lambda x: int(x["ConstituentID"]))
 write("artists.csv", ["constituent_id", "name", "nationality", "gender", "birth_year", "death_year", "wikidata_id", "ulan_id"],

@@ -1,7 +1,7 @@
 {
   "name": "moma-collection",
   "title": "MoMA collection: 161,000 artworks and 16,000 artists",
-  "description": "Women made 27% of the art the Museum of Modern Art has acquired since 2010, up from under 5% before 1970; across the whole collection they made 14%. Every object in MoMA's collection in New York, with artist, date, medium, department and date acquired, plus its 16,000 artists, from the museum's own open data.",
+  "description": "Women made 27% of the works by individual artists that the Museum of Modern Art has acquired since 2010, against 2% to 12% in each decade before 1990; across the whole collection, 14%. Every work in MoMA's collection database in New York, with artist, date, medium, department and date acquired, plus its 16,000 artists, from the museum's own open data.",
   "keywords": [
     "moma collection",
     "museum of modern art dataset",
@@ -14,7 +14,7 @@
   "licenses": [
     {
       "name": "CC0-1.0",
-      "title": "Creative Commons CC0 1.0 Universal (public domain dedication) by the Museum of Modern Art; MoMA asks for attribution (doi:10.5281/zenodo.25237715) and states that images and the works themselves are not covered.",
+      "title": "Creative Commons CC0 1.0 Universal (public domain dedication) by the Museum of Modern Art; MoMA asks for attribution (doi:10.5281/zenodo.25237715); images are not included.",
       "path": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ],
@@ -95,7 +95,7 @@
     {
       "path": "data/artworks.csv",
       "name": "artworks",
-      "title": "Every object in MoMA's collection",
+      "title": "Every work in MoMA's collection database",
       "mediatype": "text/csv",
       "format": "csv",
       "encoding": "utf-8",
@@ -132,12 +132,12 @@
           {
             "name": "nationality",
             "type": "string",
-            "description": "Artist nationality, one per artist, separated by semicolons; empty where not recorded."
+            "description": "Artist nationality, one per artist, separated by semicolons; empty where not recorded. A part can be empty where MoMA records nothing for that artist."
           },
           {
             "name": "gender",
             "type": "string",
-            "description": "Artist gender as MoMA records it, one per artist, separated by semicolons; empty where not recorded."
+            "description": "Artist gender as MoMA records it, one per artist, separated by semicolons; empty where not recorded. A part can be empty where MoMA records nothing for that artist."
           },
           {
             "name": "date",
@@ -185,6 +185,11 @@
             "type": "number",
             "description": "Width in centimetres, one decimal; empty where not given.",
             "unit": "cm"
+          },
+          {
+            "name": "cataloged",
+            "type": "boolean",
+            "description": "false for records MoMA marks as incomplete and not yet approved by a curator."
           },
           {
             "name": "url",
@@ -253,8 +258,8 @@
   "views": [
     {
       "name": "women-share",
-      "title": "Women made 27% of the art MoMA acquired since 2010, up from under 5% before 1970",
-      "description": "Share of works acquired in each decade that are by women, among works by a single artist whose gender MoMA records. Across the whole collection: 14%.",
+      "title": "Women made 27% of the works by individual artists MoMA acquired since 2010, against 2% to 12% a decade before 1990",
+      "description": "Share of works acquired in each decade that are by women, among works by a single artist whose gender MoMA records. Across the whole collection: 14%. The 1960s include the Mies van der Rohe archive.",
       "resources": [
         "acquisitions-by-year"
       ],
