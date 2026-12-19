@@ -1,0 +1,343 @@
+{
+  "name": "moma-collection",
+  "title": "MoMA collection: 161,000 artworks and 16,000 artists",
+  "description": "Women made 27% of the art the Museum of Modern Art has acquired since 2010, up from under 5% before 1970; across the whole collection they made 14%. Every object in MoMA's collection in New York, with artist, date, medium, department and date acquired, plus its 16,000 artists, from the museum's own open data.",
+  "keywords": [
+    "moma collection",
+    "museum of modern art dataset",
+    "moma artworks",
+    "art museum collection data",
+    "women artists in museums",
+    "moma artists",
+    "art acquisitions"
+  ],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons CC0 1.0 Universal (public domain dedication) by the Museum of Modern Art; MoMA asks for attribution (doi:10.5281/zenodo.25237715) and states that images and the works themselves are not covered.",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Museum of Modern Art (MoMA), Collection data (Artworks.csv, Artists.csv), GitHub repository MuseumofModernArt/collection",
+      "path": "https://github.com/MuseumofModernArt/collection"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 120,
+    "gate": {
+      "minRows": 150000,
+      "key": "object_id",
+      "maxKeyLoss": 0.01,
+      "resources": {
+        "data/artists.csv": {
+          "minRows": 15000,
+          "key": "constituent_id"
+        },
+        "data/acquisitions-by-year.csv": {
+          "minRows": 95,
+          "key": "year",
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/acquisitions-by-year.csv",
+      "name": "acquisitions-by-year",
+      "title": "Works MoMA acquired each year, and how many were by women",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year MoMA acquired the works."
+          },
+          {
+            "name": "works_acquired",
+            "type": "integer",
+            "description": "Works in the collection acquired that year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "works_single_artist_known_gender",
+            "type": "integer",
+            "description": "Of those, works by a single artist whose gender MoMA records.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "works_by_women",
+            "type": "integer",
+            "description": "Of those, works by an artist MoMA records as female (including a trans woman).",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/artworks.csv",
+      "name": "artworks",
+      "title": "Every object in MoMA's collection",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "object_id"
+        ],
+        "fields": [
+          {
+            "name": "object_id",
+            "type": "integer",
+            "description": "MoMA's object number; the work's page is at url."
+          },
+          {
+            "name": "accession_number",
+            "type": "string",
+            "description": "MoMA's accession number."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Title of the work."
+          },
+          {
+            "name": "artist",
+            "type": "string",
+            "description": "Artist or artists, comma-separated for works by more than one."
+          },
+          {
+            "name": "constituent_ids",
+            "type": "string",
+            "description": "Artist ids in the same order (match constituent_id in artists.csv), comma-separated."
+          },
+          {
+            "name": "nationality",
+            "type": "string",
+            "description": "Artist nationality, one per artist, separated by semicolons; empty where not recorded."
+          },
+          {
+            "name": "gender",
+            "type": "string",
+            "description": "Artist gender as MoMA records it, one per artist, separated by semicolons; empty where not recorded."
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "description": "Date of the work as MoMA writes it (free text: 1957, 1953-55, c. 1900, n.d.)."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "First four-digit year in date (our derivation); empty if date has none."
+          },
+          {
+            "name": "medium",
+            "type": "string",
+            "description": "Materials and technique."
+          },
+          {
+            "name": "classification",
+            "type": "string",
+            "description": "Kind of object (Photograph, Print, Illustrated Book, Drawing, Painting and so on)."
+          },
+          {
+            "name": "department",
+            "type": "string",
+            "description": "Curatorial department."
+          },
+          {
+            "name": "date_acquired",
+            "type": "date",
+            "description": "Date MoMA acquired the work; empty where not recorded."
+          },
+          {
+            "name": "credit_line",
+            "type": "string",
+            "description": "How the work came to MoMA (gift, purchase, fund)."
+          },
+          {
+            "name": "height_cm",
+            "type": "number",
+            "description": "Height in centimetres, one decimal; empty where not given.",
+            "unit": "cm"
+          },
+          {
+            "name": "width_cm",
+            "type": "number",
+            "description": "Width in centimetres, one decimal; empty where not given.",
+            "unit": "cm"
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "Page for the work on moma.org; empty for works without one."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/artists.csv",
+      "name": "artists",
+      "title": "Artists in MoMA's collection",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "constituent_id"
+        ],
+        "fields": [
+          {
+            "name": "constituent_id",
+            "type": "integer",
+            "description": "MoMA's artist id."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Artist name."
+          },
+          {
+            "name": "nationality",
+            "type": "string",
+            "description": "Nationality; empty where not recorded."
+          },
+          {
+            "name": "gender",
+            "type": "string",
+            "description": "Gender as MoMA records it; empty where not recorded."
+          },
+          {
+            "name": "birth_year",
+            "type": "integer",
+            "description": "Year of birth (or founding, for a firm); empty if unknown."
+          },
+          {
+            "name": "death_year",
+            "type": "integer",
+            "description": "Year of death (or dissolution); empty if living or unknown."
+          },
+          {
+            "name": "wikidata_id",
+            "type": "string",
+            "description": "Wikidata item id (Q number), where MoMA links one."
+          },
+          {
+            "name": "ulan_id",
+            "type": "string",
+            "description": "Getty Union List of Artist Names id, where MoMA links one."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "women-share",
+      "title": "Women made 27% of the art MoMA acquired since 2010, up from under 5% before 1970",
+      "description": "Share of works acquired in each decade that are by women, among works by a single artist whose gender MoMA records. Across the whole collection: 14%.",
+      "resources": [
+        "acquisitions-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "toNumber(datum.year) >= 1930"
+          },
+          {
+            "calculate": "floor(toNumber(datum.year) / 10) * 10",
+            "as": "decade"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "works_single_artist_known_gender",
+                "as": "known"
+              },
+              {
+                "op": "sum",
+                "field": "works_by_women",
+                "as": "women"
+              }
+            ],
+            "groupby": [
+              "decade"
+            ]
+          },
+          {
+            "calculate": "datum.women / datum.known",
+            "as": "share"
+          },
+          {
+            "calculate": "datum.decade + 's'",
+            "as": "label"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#7c3aed"
+        },
+        "encoding": {
+          "x": {
+            "field": "label",
+            "type": "ordinal",
+            "title": "Decade acquired",
+            "sort": {
+              "field": "decade"
+            },
+            "axis": {
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "title": "Works by women (share)",
+            "axis": {
+              "format": ".0%"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "label",
+              "title": "Decade acquired"
+            },
+            {
+              "field": "share",
+              "title": "By women",
+              "format": ".1%"
+            },
+            {
+              "field": "known",
+              "title": "Works counted",
+              "format": ","
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

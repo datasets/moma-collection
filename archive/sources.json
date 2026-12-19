@@ -1,0 +1,20 @@
+{
+  "retrieved": "2026-12-19",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "upstreamCommit": "b33c6bc362913b28fd0943d05c65a881bfe3e573",
+  "upstreamCommitDate": "2026-12-15T13:28:51Z",
+  "files": [
+    {
+      "name": "Artworks.csv",
+      "url": "https://media.githubusercontent.com/media/MuseumofModernArt/collection/main/Artworks.csv",
+      "bytes": 73525446,
+      "sha256": "8b32f47ee79a8d2c5f908affa660dbde9ed1285ca15df28eae00ee8966114f90"
+    },
+    {
+      "name": "Artists.csv",
+      "url": "https://media.githubusercontent.com/media/MuseumofModernArt/collection/main/Artists.csv",
+      "bytes": 1062920,
+      "sha256": "c81ad6af95906d485c51432cc39514240e2ef6b63e55eabae939836745c39f79"
+    }
+  ]
+}
