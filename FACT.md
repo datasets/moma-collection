@@ -16,4 +16,4 @@ print('no gender', sum(not x['gender'] for x in w), 'no acq date', sum(not x['da
 PY
 ```
 
-Expected: by decade 1930s 2.7%, 1980s 11.2%, 1990s 24.7%, 2010s 27.0%, 2020s 27.0%; before 1970 3.5% (4.6% without the Mies van der Rohe works); since 2010 27.0%; all 13.8% (19,327 of 139,566 by acquisition year; 20,311 of 144,210 counting works without an acquisition date). 161,042 works; Drawings & Prints 82,268, Architecture & Design 34,770, Photography 33,870, Painting & Sculpture 4,093; Mies van der Rohe 16,264, Atget 5,032, Bourgeois 3,336. 8,839 works with no gender; 5,463 with no acquisition date. Artists: 16,023, 3,308 with no gender.
+Expected: by decade 1930s 2.7%, 1980s 11.2%, 1990s 24.7%, 2010s 27.0%, 2020s 27.8%; before 1970 3.5% (4.6% without the Mies van der Rohe works); since 2010 27.2%; all 13.9% (by acquisition year; women = female, transgender woman, female (transwoman)). 161,042 works; Drawings & Prints 82,268, Architecture & Design 34,770, Photography 33,870, Painting & Sculpture 4,093; Mies van der Rohe 16,264, Atget 5,032, Bourgeois 3,336. 8,839 works with no gender; 5,463 with no acquisition date. Artists: 16,023, 3,308 with no gender.

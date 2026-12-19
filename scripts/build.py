@@ -32,9 +32,23 @@ def read(name, header):
 
 
 def multi(v):
-    """'(American) (French)' -> 'American; French'; '()' parts become empty."""
-    parts = re.findall(r"\(([^)]*)\)", v or "")
-    return "; ".join(p.strip() for p in parts) if parts and any(p.strip() for p in parts) else ""
+    """'(American) (French)' -> 'American; French'; '()' parts become empty; nested brackets are kept."""
+    parts, depth, cur = [], 0, ""
+    for ch in v or "":
+        if ch == "(":
+            if depth:
+                cur += ch
+            depth += 1
+        elif ch == ")" and depth:
+            depth -= 1
+            if depth:
+                cur += ch
+            else:
+                parts.append(cur.strip())
+                cur = ""
+        elif depth:
+            cur += ch
+    return "; ".join(parts) if any(parts) else ""
 
 
 def year(v):
