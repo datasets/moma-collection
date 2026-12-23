@@ -2522,7 +2522,7 @@ constituent_id,name,nationality,gender,birth_year,death_year,wikidata_id,ulan_id
 2834,Yasuhiro Ishimoto,Japanese,male,1921,2012,Q2139869,500036883
 2835,Eiko Ishioka,Japanese,female,1938,2012,Q297935,
 2836,Yukihisa Isobe,Japanese,male,1936,,,
-2837,Arata Isozaki,Japanese,male,1931,,Q317135,500024090
+2837,Arata Isozaki,Japanese,male,1931,2022,Q317135,500024090
 2838,Marvin Israel,American,male,1924,1984,,
 2839,Robert Israel,American,male,1939,,,
 2840,Jozef Israels,Dutch,male,1824,1911,Q528460,500012980
@@ -6338,7 +6338,7 @@ constituent_id,name,nationality,gender,birth_year,death_year,wikidata_id,ulan_id
 7055,Tadao Ando,Japanese,male,1941,,Q208220,500034032
 7056,Bernard Tschumi,,male,1944,,Q123966,500022322
 7057,Willie Cole,American,male,1955,,Q8021437,500334448
-7058,Tony Fitzpatrick,American,male,1958,,Q7822347,500331982
+7058,Tony Fitzpatrick,American,male,1958,2025,Q7822347,500331982
 7060,Margaret Lanzetta,American,female,1957,,,
 7061,William Morris,British,male,1834,1896,Q182589,500030629
 7062,Peter Karpf,Danish,male,1940,,,
@@ -12501,6 +12501,7 @@ constituent_id,name,nationality,gender,birth_year,death_year,wikidata_id,ulan_id
 39233,Max Weisel,American,male,1991,,,
 39236,Bandai,Japanese,,1950,,,
 39238,SWAMP,,,1999,,,
+39260,Nobuo Sekine,Japanese,,,,,
 39262,Lettie A. Allen,,female,,,,
 39263,Elizabeth Hallenbeck,,female,,,,
 39264,Abbie Herrick,,female,,,,
@@ -12600,6 +12601,7 @@ constituent_id,name,nationality,gender,birth_year,death_year,wikidata_id,ulan_id
 39924,Tom Ahlström,Swedish,male,1943,,,
 39925,A&E Design,Swedish,,1968,,,
 39926,"Lectus Produktion AB, Mönsterås, Sweden",,,1987,,,
+39939,Koji Enokura,Japanese,,,,,
 39943,Ray Yoshida,American,male,1930,2009,,
 39951,Freddie Reeves,British,male,,,,
 39957,Ei Arakawa,Japanese,male,1977,,,
@@ -14837,11 +14839,13 @@ constituent_id,name,nationality,gender,birth_year,death_year,wikidata_id,ulan_id
 70314,Meriem Bennani,Moroccan,female,1988,,,
 70368,Camille Billops,American,female,1933,2019,,
 70420,Jennifer Bolande,American,female,1957,,,
+70434,Chakaia Booker,,,,,,
 70436,Montien Boonma,Thai,male,1953,2000,,
 70654,William Childress,American,,1933,,,
 70804,Cui Jie,Chinese,female,1983,,,
 70943,Emory Douglas,American,male,1943,,,
 71006,Uzo Egonu,British,male,1931,1996,,
+71041,Ben Enwonwu,Nigerian,,1917,1994,,
 71206,Coco Fusco,American,female,1960,,,
 71420,Walter Gutman,American,male,1903,1986,,
 71551,Janet Olivia Henry,American,female,1947,,,
