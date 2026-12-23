@@ -1,4 +1,4 @@
-Women made 27% of the works by individual artists that the Museum of Modern Art has acquired since 2010, against 2% to 12% in each decade before 1990. Across the whole collection they made 14%. Every work in MoMA's collection database (161,000 of the almost 200,000 works in the New York museum's collection, from prints and photographs to paintings, design and film) with artist, date, medium, department and the date it was acquired, plus the 16,000 artists behind them, from the museum's own open data.
+Women made 27% of the works by individual artists that the Museum of Modern Art has acquired since 2010, against 2% to 12% in each decade from the 1930s to the 1980s. Across the whole collection they made 14%. Every work in MoMA's collection database (161,000 of the almost 200,000 works in the New York museum's collection, from prints and photographs to paintings, design and film) with artist, date, medium, department and the date it was acquired, plus the 16,000 artists behind them, from the museum's own open data.
 
 Updated monthly from MoMA's published files (see Upkeep).
 
@@ -16,11 +16,11 @@ One row per acquisition year, 1929-2026 (98 rows): works acquired, works by a si
 
 ### data/artworks.csv
 
-One row per object (161,042 rows). Columns: `object_id`, `accession_number`, `title`, `artist`, `constituent_ids` (artist ids, matching `artists.csv`), `nationality` and `gender` (one value per artist, separated by semicolons; a part is empty where MoMA records nothing for that artist), `date` (as MoMA writes it, free text), `year` (first four-digit year in `date`, our derivation), `medium`, `classification`, `department`, `date_acquired`, `credit_line`, `height_cm`, `width_cm`, `cataloged` (false for records MoMA marks as incomplete and not yet curator-approved) and `url` (the work's page on moma.org).
+One row per object (161,080 rows). Columns: `object_id`, `accession_number`, `title`, `artist`, `constituent_ids` (artist ids, matching `artists.csv`), `nationality` and `gender` (one value per artist, separated by semicolons; a part is empty where MoMA records nothing for that artist), `date` (as MoMA writes it, free text), `year` (first four-digit year in `date`, our derivation), `medium`, `classification`, `department`, `date_acquired`, `credit_line`, `height_cm`, `width_cm`, `cataloged` (false for records MoMA marks as incomplete and not yet curator-approved) and `url` (the work's page on moma.org).
 
 ### data/artists.csv
 
-One row per artist (16,023 rows): `constituent_id`, `name`, `nationality`, `gender`, `birth_year`, `death_year`, `wikidata_id` and `ulan_id` (Getty Union List of Artist Names).
+One row per artist (16,027 rows): `constituent_id`, `name`, `nationality`, `gender`, `birth_year`, `death_year`, `wikidata_id` and `ulan_id` (Getty Union List of Artist Names).
 
 Compared with MoMA's files: column names are plain; the parenthesised multi-artist fields are split into semicolon lists; line breaks inside fields become spaces; MoMA's 0 for an unknown year is left empty; and image URLs, artist bios, the artists' life dates in the artworks file (they are in `artists.csv`), the on-view location, the full dimensions text and the rarely filled measurement columns (depth, diameter, weight, duration and others) are left out. Values are otherwise as published.
 
@@ -32,9 +32,9 @@ Compared with MoMA's files: column names are plain; the parenthesised multi-arti
 
 ## Source and licence
 
-Source: The Museum of Modern Art, collection data (Artworks.csv and Artists.csv), https://github.com/MuseumofModernArt/collection, commit b33c6bc36291 (15 December 2026), retrieved 19 December 2026. `archive/sources.json` records the URLs, sizes and sha256 of the files used.
+Source: The Museum of Modern Art, collection data (Artworks.csv and Artists.csv), https://github.com/MuseumofModernArt/collection, commit 6aa8da0a95e8 (22 December 2026), retrieved 23 December 2026. `archive/sources.json` records the URLs, sizes and sha256 of the files used.
 
-Licence: CC0 1.0 (public domain dedication) by the Museum of Modern Art. MoMA asks users to credit it and cite the dataset (doi:10.5281/zenodo.25237715). Images are not included. MoMA asks reusers to say when the data has been changed (see above) and not to imply its endorsement.
+Licence: CC0 1.0 (public domain dedication) by the Museum of Modern Art. MoMA asks users to credit it and cite the dataset (doi:10.5281/zenodo.25529495). Images are not included. MoMA asks reusers to say when the data has been changed (see above) and not to imply its endorsement.
 
 ## Upkeep
 

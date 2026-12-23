@@ -1,7 +1,7 @@
 {
   "name": "moma-collection",
   "title": "MoMA collection: 161,000 artworks and 16,000 artists",
-  "description": "Women made 27% of the works by individual artists that the Museum of Modern Art has acquired since 2010, against 2% to 12% in each decade before 1990; across the whole collection, 14%. Every work in MoMA's collection database in New York, with artist, date, medium, department and date acquired, plus its 16,000 artists, from the museum's own open data.",
+  "description": "Women made 27% of the works by individual artists that the Museum of Modern Art has acquired since 2010, against 2% to 12% in each decade from the 1930s to the 1980s; across the whole collection, 14%. Every work in MoMA's collection database in New York, with artist, date, medium, department and date acquired, plus its 16,000 artists, from the museum's own open data.",
   "keywords": [
     "moma collection",
     "museum of modern art dataset",
@@ -14,7 +14,7 @@
   "licenses": [
     {
       "name": "CC0-1.0",
-      "title": "Creative Commons CC0 1.0 Universal (public domain dedication) by the Museum of Modern Art; MoMA asks for attribution (doi:10.5281/zenodo.25237715); images are not included.",
+      "title": "Creative Commons CC0 1.0 Universal (public domain dedication) by the Museum of Modern Art; MoMA asks for attribution (doi:10.5281/zenodo.25529495); images are not included.",
       "path": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ],
