@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch MoMA collection files
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/fetch.py
       - name: Build CSVs
         run: python3 scripts/build.py

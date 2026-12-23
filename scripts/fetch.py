@@ -7,7 +7,7 @@ media.githubusercontent.com (raw.githubusercontent.com serves only the LFS point
 only sources.json (URL, bytes, sha256, upstream commit, date); the 74 MB download goes to
 archive/tmp/, which is git-ignored. Requests carry an identified User-Agent; no personal details.
 """
-import datetime, hashlib, json, pathlib, time, urllib.request
+import datetime, hashlib, json, os, pathlib, time, urllib.request
 
 ARCHIVE = pathlib.Path(__file__).resolve().parent.parent / "archive"
 TMP = ARCHIVE / "tmp"
@@ -16,10 +16,10 @@ BASE = "https://media.githubusercontent.com/media/MuseumofModernArt/collection/m
 API = "https://api.github.com/repos/MuseumofModernArt/collection/commits?per_page=1"
 
 
-def get(url):
+def get(url, headers=None):
     for attempt in range(1, 6):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=300) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})}), timeout=300) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001 - retry network errors, then fail loudly
             if attempt == 5:
@@ -36,7 +36,9 @@ for name in ("Artworks.csv", "Artists.csv"):
     (TMP / name).write_bytes(body)
     files.append({"name": name, "url": BASE + name, "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()})
     print(f"{name}: {len(body)} bytes")
-commit = json.loads(get(API))[0]
+# GitHub's API refuses many anonymous calls from shared runners, so use the job's token when there is one.
+token = os.environ.get("GH_TOKEN")
+commit = json.loads(get(API, {"Authorization": f"Bearer {token}"} if token else None))[0]
 meta = {"retrieved": datetime.date.today().isoformat(), "userAgent": UA,
         "upstreamCommit": commit["sha"], "upstreamCommitDate": commit["commit"]["committer"]["date"], "files": files}
 (ARCHIVE / "sources.json").write_text(json.dumps(meta, indent=2) + "\n")
